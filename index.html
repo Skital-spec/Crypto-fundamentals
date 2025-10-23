@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Project Analyzer</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/toast.css">
+    <!-- Icon library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- PDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-content">
+            <h1>CPA</h1>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#tokenomics">Tokenomics</a>
+                <a href="#team">Team</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#scoring">Scoring</a>
+            </div>
+            <button id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="fade-in">
+        <div class="container">
+            <h1>Crypto Project Analyzer</h1>
+            <p>Analyze tokenomics, team credibility, and roadmap progress for any crypto project.</p>
+            <div class="search-container">
+                <input type="text" id="project-search" placeholder="Enter project name...">
+                <button>ENTER</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics" class="fade-in">
+        <div class="container">
+            <h2>Tokenomics Analysis</h2>
+            <form id="tokenomics-form">
+                <div class="card">
+                    <h3>Supply Metrics</h3>
+                    <div class="form-group">
+                        <label for="total-supply">Total Supply</label>
+                        <input type="number" id="total-supply" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="circulating-supply">Circulating Supply</label>
+                        <input type="number" id="circulating-supply" required>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Token Distribution</h3>
+                    <div class="form-group">
+                        <label for="distribution">Current Distribution</label>
+                        <textarea id="distribution" rows="4" placeholder="Enter token distribution details..."></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Token Mechanics</h3>
+                    <div class="form-group">
+                        <label for="utility">Token Utility</label>
+                        <textarea id="utility" rows="4" placeholder="Describe token utility..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="burning-mechanism">Burning/Inflation Mechanism</label>
+                        <textarea id="burning-mechanism" rows="4" placeholder="Describe token mechanics..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="staking-rewards">Staking & Rewards</label>
+                        <textarea id="staking-rewards" rows="4" placeholder="Describe staking mechanisms..."></textarea>
+                    </div>
+                </div>
+                <button type="submit">Save Tokenomics Data</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Team Analysis Section -->
+    <section id="team" class="fade-in">
+        <div class="container">
+            <h2>Team Analysis</h2>
+            <form id="team-analysis-form">
+                <div class="card">
+                    <h3>Core Team</h3>
+                    <div class="form-group">
+                        <label for="founders">Founders & Developers</label>
+                        <textarea id="founders" rows="4" placeholder="Enter team details..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="advisors">Advisors & Partners</label>
+                        <textarea id="advisors" rows="4" placeholder="Enter advisors and partners..."></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Team Evaluation</h3>
+                    <div class="form-group">
+                        <label for="transparency">Transparency Rating (1-5)</label>
+                        <input type="range" id="transparency" min="1" max="5" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Previous Projects & Experience</label>
+                        <textarea id="experience" rows="4" placeholder="Enter team experience..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-notes">Additional Notes</label>
+                        <textarea id="team-notes" rows="4" placeholder="Enter additional notes..."></textarea>
+                    </div>
+                </div>
+                <button type="submit">Save Team Analysis</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="fade-in">
+        <div class="container">
+            <h2>Roadmap Evaluation</h2>
+            <form id="roadmap-form">
+                <div class="card">
+                    <h3>Roadmap Analysis</h3>
+                    <div class="form-group">
+                        <label for="roadmap-clarity">Clarity Rating (1-5)</label>
+                        <input type="range" id="roadmap-clarity" min="1" max="5" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="timeline">Timeline Assessment</label>
+                        <textarea id="timeline" rows="4" placeholder="Assess timeline realism..."></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Progress Tracking</h3>
+                    <div class="form-group">
+                        <label for="progress">Current Progress</label>
+                        <textarea id="progress" rows="4" placeholder="Document progress so far..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="vision">Long-term Vision</label>
+                        <textarea id="vision" rows="4" placeholder="Evaluate long-term vision..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="roadmap-notes">Additional Notes</label>
+                        <textarea id="roadmap-notes" rows="4" placeholder="Enter additional notes..."></textarea>
+                    </div>
+                </div>
+                <button type="submit">Save Roadmap Analysis</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Scoring Section -->
+    <section id="scoring" class="fade-in">
+        <div class="container">
+            <h2>Project Score Summary</h2>
+            <div class="card">
+                <h3>Category Scores</h3>
+                <div class="form-group">
+                    <label for="tokenomics-score">Tokenomics Score (1-5)</label>
+                    <input type="range" id="tokenomics-score" class="score-input" min="1" max="5" value="3">
+                </div>
+                <div class="form-group">
+                    <label for="team-score">Team Score (1-5)</label>
+                    <input type="range" id="team-score" class="score-input" min="1" max="5" value="3">
+                </div>
+                <div class="form-group">
+                    <label for="roadmap-score">Roadmap Score (1-5)</label>
+                    <input type="range" id="roadmap-score" class="score-input" min="1" max="5" value="3">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Final Verdict</h3>
+                <div class="verdict-container">
+                    <p>Total Score: <span id="total-score-display">3.0</span>/5.0</p>
+                    <p>Verdict: <span id="verdict-display">Moderate Risk</span></p>
+                </div>
+                <button onclick="exportToPDF()" class="export-btn">
+                    <i class="fas fa-download"></i> Export Report
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/tokenomics.js"></script>
+    <script src="assets/js/team.js"></script>
+    <script src="assets/js/roadmap.js"></script>
+    <script src="assets/js/scoring.js"></script>
+</body>
+</html>
